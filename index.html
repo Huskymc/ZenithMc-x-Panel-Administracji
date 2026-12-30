@@ -1,0 +1,1895 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administracyjny</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #09090b;
+    --sidebar: #101012;
+    --card: #151517;
+    --card2: #1b1b1e;
+    --border: #28282b;
+    --text: #eeeeef;
+    --muted: #85858b;
+    --gold: #eab308;
+    --gold2: #fbbf24;
+    --gold-bg: rgba(234,179,8,.12);
+    --green: #22c55e;
+    --red: #ef4444;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    font-size: 13px;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    border: 1px solid #252528;
+    border-radius: 15px;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    bottom: 10px;
+    overflow-y: auto;
+    padding: 18px 12px;
+    z-index: 20;
+}
+
+.logo {
+    text-align: center;
+    font-size: 26px;
+    padding: 5px 0 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+.group-title {
+    color: #55555b;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    margin: 20px 8px 9px;
+}
+
+.nav-item {
+    width: 100%;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #a4a4aa;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 10px;
+    border-radius: 9px;
+    margin-bottom: 3px;
+    font-size: 12px;
+    text-align: left;
+    transition: .2s;
+}
+
+.nav-item:hover {
+    background: #1c1c1e;
+    color: white;
+}
+
+.nav-item.active {
+    background: rgba(234,179,8,.13);
+    border-color: rgba(234,179,8,.35);
+    color: var(--gold2);
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 17px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.submenu {
+    margin-left: 13px;
+    padding-left: 9px;
+    border-left: 1px solid #29292d;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 18px 35px 50px;
+    max-width: 1800px;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 15px;
+}
+
+.page-heading {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-top {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 10px 15px;
+    color: white;
+    outline: none;
+    width: 230px;
+    font-size: 11px;
+}
+
+.icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #6251e9;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+}
+
+.profile-name {
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.profile-role {
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 3px;
+}
+
+/* CONTENT */
+
+.content {
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.page-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.banner-left {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.banner-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--gold-bg);
+    border: 1px solid rgba(234,179,8,.18);
+    font-size: 19px;
+}
+
+.banner-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.banner-description {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.card-header {
+    padding: 14px 17px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.card-header .banner-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+.card-body {
+    padding: 17px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 17px;
+}
+
+.stat-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.stat-name {
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.stat-number {
+    font-size: 26px;
+    font-weight: 800;
+    margin: 9px 0;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 9px;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.stat-footer {
+    color: var(--muted);
+    font-size: 10px;
+    border-top: 1px solid var(--border);
+    margin-top: 15px;
+    padding-top: 12px;
+    text-align: center;
+}
+
+/* BUTTONS */
+
+.btn {
+    border: none;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+}
+
+.btn-gold {
+    background: var(--gold2);
+    color: #171307;
+}
+
+.btn-dark {
+    background: var(--card2);
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.btn-red {
+    background: rgba(239,68,68,.15);
+    color: #f87171;
+    border: 1px solid rgba(239,68,68,.2);
+}
+
+.btn-green {
+    background: rgba(34,197,94,.13);
+    color: #4ade80;
+    border: 1px solid rgba(34,197,94,.2);
+}
+
+/* INPUTS */
+
+.input {
+    background: #1c1c1f;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: white;
+    padding: 11px 13px;
+    outline: none;
+    width: 100%;
+    font-size: 11px;
+}
+
+.input:focus {
+    border-color: var(--gold);
+}
+
+textarea.input {
+    resize: vertical;
+    min-height: 90px;
+}
+
+select.input {
+    cursor: pointer;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.filters .input {
+    flex: 1;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    color: var(--muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 13px;
+    background: #19191b;
+}
+
+td {
+    padding: 14px 13px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+}
+
+tr:hover td {
+    background: rgba(255,255,255,.015);
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+    display: inline-block;
+}
+
+.pending {
+    color: #facc15;
+    background: rgba(234,179,8,.12);
+}
+
+.accepted {
+    color: #4ade80;
+    background: rgba(34,197,94,.12);
+}
+
+.rejected {
+    color: #f87171;
+    background: rgba(239,68,68,.12);
+}
+
+/* EMPTY STATE */
+
+.empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: var(--muted);
+}
+
+.empty-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    opacity: .7;
+}
+
+.empty strong {
+    color: #ddd;
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* MODAL */
+
+.modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.8);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal-bg.show {
+    display: flex;
+}
+
+.modal {
+    width: 100%;
+    max-width: 450px;
+    background: #171719;
+    border: 1px solid #353539;
+    border-radius: 16px;
+    padding: 22px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal h2 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    color: #aaa;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 20px;
+}
+
+/* NOTIFICATIONS */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    background: #202023;
+    border: 1px solid #3a3a3e;
+    border-left: 3px solid var(--gold);
+    padding: 15px 20px;
+    border-radius: 10px;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 10px 30px #0008;
+}
+
+.toast.show {
+    display: block;
+    animation: appear .25s ease;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(10px)}
+    to {opacity:1; transform:translateY(0)}
+}
+
+.mobile-menu {
+    display: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.task-item input {
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+}
+
+.task-item.done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-title {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.task-date {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 5px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 12px;
+}
+
+.quick-item {
+    background: #1b1b1e;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.quick-item:hover {
+    border-color: var(--gold);
+    background: var(--gold-bg);
+}
+
+.quick-item div:first-child {
+    font-size: 22px;
+    margin-bottom: 9px;
+}
+
+.quick-item div:last-child {
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        transform: translateX(-280px);
+        transition: .25s;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 15px;
+    }
+
+    .mobile-menu {
+        display: block;
+    }
+
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:550px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-top {
+        width: 130px;
+    }
+
+    .profile-role {
+        display: none;
+    }
+
+    .page-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">👑</div>
+
+    <div class="group-title">GŁÓWNE</div>
+
+    <button class="nav-item active" data-page="home">
+        <span class="nav-icon">⌂</span> Home
+    </button>
+
+    <button class="nav-item" data-page="stats">
+        <span class="nav-icon">▥</span> Statystyki
+    </button>
+
+    <div class="group-title">ZESPÓŁ</div>
+
+    <button class="nav-item" data-page="admin">
+        <span class="nav-icon">♙</span> Administracja
+    </button>
+
+    <button class="nav-item" data-page="vacations">
+        <span class="nav-icon">⚑</span> Urlopy
+    </button>
+
+    <button class="nav-item" data-page="recruitment">
+        <span class="nav-icon">♧</span> Rekrutacja
+    </button>
+
+    <div class="group-title">ORGANIZACJA</div>
+
+    <button class="nav-item" data-page="documents">
+        <span class="nav-icon">▤</span> Dokumenty
+    </button>
+
+    <button class="nav-item" data-page="calendar">
+        <span class="nav-icon">▦</span> Kalendarz zbiórek
+    </button>
+
+    <button class="nav-item" data-page="tasks">
+        <span class="nav-icon">☷</span> Do zrobienia
+    </button>
+
+    <button class="nav-item" data-page="bugs">
+        <span class="nav-icon">⚙</span> Błędy
+    </button>
+
+    <div class="group-title">MODERACJA</div>
+
+    <button class="nav-item" data-page="logs">
+        <span class="nav-icon">▧</span> Ostatnie akcje
+    </button>
+
+    <button class="nav-item" data-page="helpop">
+        <span class="nav-icon">♧</span> HelpOp
+    </button>
+
+    <button class="nav-item" data-page="checking">
+        <span class="nav-icon">◉</span> Sprawdzanie
+    </button>
+
+    <button class="nav-item" data-page="anticheat">
+        <span class="nav-icon">⛨</span> Anticheat
+    </button>
+
+    <button class="nav-item" data-page="backups">
+        <span class="nav-icon">▤</span> Backupy
+    </button>
+
+    <div class="group-title">WNIOSKI</div>
+
+    <button class="nav-item" data-page="backup-requests">
+        <span class="nav-icon">▤</span> Nadane backupy
+    </button>
+
+    <button class="nav-item" data-page="backup-give">
+        <span class="nav-icon">◈</span> Backupy do nadania
+    </button>
+
+    <button class="nav-item" data-page="ban">
+        <span class="nav-icon">⛨</span> Osoby do zbanowania
+    </button>
+
+    <button class="nav-item" data-page="unban">
+        <span class="nav-icon">◉</span> Osoby do odbanowania
+    </button>
+
+</aside>
+
+<!-- MAIN -->
+
+<main class="main">
+
+<header class="topbar">
+
+    <div style="display:flex;align-items:center;gap:12px">
+        <button class="icon-btn mobile-menu" onclick="toggleSidebar()">☰</button>
+        <div class="page-heading" id="pageHeading">Home</div>
+    </div>
+
+    <div class="top-actions">
+
+        <input class="search-top" id="globalSearch"
+        placeholder="⌕ Szukaj gracza, akcji, dokumentu...">
+
+        <button class="icon-btn" onclick="showToast('Nie masz nowych powiadomień.')">
+            ♧
+        </button>
+
+        <div class="profile" onclick="showToast('Profil użytkownika: Administrator')">
+            <div class="avatar">●</div>
+            <div>
+                <div class="profile-name">User</div>
+                <div class="profile-role">Administracja</div>
+            </div>
+            <span>⌄</span>
+        </div>
+
+    </div>
+
+</header>
+
+<div class="content">
+
+<!-- HOME -->
+
+<section class="content-section active" id="home">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">⌂</div>
+            <div>
+                <div class="banner-title">Witaj w panelu administracyjnym!</div>
+                <div class="banner-description">
+                    Centrum zarządzania administracją i organizacją serwera.
+                </div>
+            </div>
+        </div>
+        <span class="status accepted">● System aktywny</span>
+    </div>
+
+    <div class="grid">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">👥 Administracja</span>
+                <span style="color:var(--green)">+12%</span>
+            </div>
+            <div class="stat-label">CZŁONKOWIE ZESPOŁU</div>
+            <div class="stat-number" id="adminCount">0</div>
+            <div class="stat-footer">Łączna liczba administratorów</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">📨 Rekrutacja</span>
+                <span class="status pending">Oczekujące</span>
+            </div>
+            <div class="stat-label">NOWE PODANIA</div>
+            <div class="stat-number" id="recruitCount">0</div>
+            <div class="stat-footer">Podania wymagające sprawdzenia</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">☑ Zadania</span>
+                <span style="color:var(--gold)">●</span>
+            </div>
+            <div class="stat-label">AKTYWNE ZADANIA</div>
+            <div class="stat-number" id="taskCount">0</div>
+            <div class="stat-footer">Zadania do wykonania</div>
+        </div>
+
+    </div>
+
+    <div class="card" style="margin-top:16px">
+        <div class="card-header">
+            <div class="banner-icon">⚡</div>
+            Szybkie akcje
+        </div>
+        <div class="card-body">
+            <div class="quick-grid">
+                <div class="quick-item" onclick="openModal('taskModal')">
+                    <div>☑</div><div>Dodaj zadanie</div>
+                </div>
+                <div class="quick-item" onclick="openModal('vacationModal')">
+                    <div>🌴</div><div>Zgłoś urlop</div>
+                </div>
+                <div class="quick-item" onclick="openModal('bugModal')">
+                    <div>🐛</div><div>Zgłoś błąd</div>
+                </div>
+                <div class="quick-item" onclick="openModal('meetingModal')">
+                    <div>📅</div><div>Dodaj zbiórkę</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="banner-icon">◷</div>
+            Ostatnia aktywność
+        </div>
+        <div class="card-body" id="homeLogs">
+            <div class="empty">
+                <div class="empty-icon">◷</div>
+                Brak ostatnich aktywności.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- STATYSTYKI -->
+
+<section class="content-section" id="stats">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">▥</div>
+            <div>
+                <div class="banner-title">Statystyki</div>
+                <div class="banner-description">
+                    Przegląd aktywności administracji i porównanie wyników.
+                </div>
+            </div>
+        </div>
+        <select class="input" style="width:130px" id="statsPeriod">
+            <option>Tydzień</option>
+            <option>Miesiąc</option>
+            <option>Rok</option>
+        </select>
+    </div>
+
+    <div class="grid">
+        <div class="stat-card">
+            <div class="stat-top">💬 Wiadomości w ticketach</div>
+            <div class="stat-label">W WYBRANYM OKRESIE</div>
+            <div class="stat-number">0</div>
+            <div class="stat-footer">Brak danych w tym okresie</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">🎙 Czas na Voice Chat</div>
+            <div class="stat-label">W WYBRANYM OKRESIE</div>
+            <div class="stat-number">0h 00m</div>
+            <div class="stat-footer">Brak danych w tym okresie</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-top">🔍 Liczba sprawdzeń</div>
+            <div class="stat-label">W WYBRANYM OKRESIE</div>
+            <div class="stat-number">0</div>
+            <div class="stat-footer">Brak danych w tym okresie</div>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top:15px">
+        <div class="card-header">📊 Aktywność administracji</div>
+        <div class="card-body">
+            <div class="empty">
+                <div class="empty-icon">📈</div>
+                <strong>Brak danych do wyświetlenia</strong>
+                Statystyki pojawią się po podłączeniu systemu danych.
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<!-- ADMINISTRACJA -->
+
+<section class="content-section" id="admin">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">♙</div>
+            <div>
+                <div class="banner-title">Administracja</div>
+                <div class="banner-description">
+                    Katalog aktywnych członków administracji i ich rang.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('adminModal')">+ Dodaj osobę</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">🔍 Przeszukaj katalog</div>
+        <div class="card-body">
+            <div class="filters">
+                <input class="input" id="adminSearch" placeholder="Szukaj po nicku...">
+                <select class="input" style="max-width:180px" id="rankFilter">
+                    <option value="">Wszystkie rangi</option>
+                    <option>Właściciel</option>
+                    <option>Administrator</option>
+                    <option>Moderator</option>
+                    <option>Helper</option>
+                    <option>Support</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">👥 Członkowie administracji</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Użytkownik</th>
+                        <th>Ranga</th>
+                        <th>Status</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- URLOPY -->
+
+<section class="content-section" id="vacations">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">🌴</div>
+            <div>
+                <div class="banner-title">Urlopy</div>
+                <div class="banner-description">
+                    Zgłoś swoją niedostępność i sprawdź harmonogram urlopów.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('vacationModal')">+ Zgłoś urlop</button>
+    </div>
+
+    <div class="grid" id="vacationCards"></div>
+
+</section>
+
+<!-- REKRUTACJA -->
+
+<section class="content-section" id="recruitment">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">♧</div>
+            <div>
+                <div class="banner-title">Rekrutacja</div>
+                <div class="banner-description">
+                    Podania kandydatów. Sprawdź zgłoszenia i podejmij decyzję.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('recruitModal')">+ Dodaj podanie</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📨 Widok skrzynki</div>
+        <div class="card-body">
+            <div class="filters" id="recruitFilters">
+                <button class="btn btn-gold" onclick="filterRecruit('Oczekuje')">Oczekuje</button>
+                <button class="btn btn-dark" onclick="filterRecruit('Zaakceptowane')">Zaakceptowane</button>
+                <button class="btn btn-dark" onclick="filterRecruit('Odrzucone')">Odrzucone</button>
+                <button class="btn btn-dark" onclick="filterRecruit('Wszystkie')">Wszystkie</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">👤 Podania</div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Kandydat</th>
+                        <th>Wiek</th>
+                        <th>Data</th>
+                        <th>Status</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody id="recruitTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- DOKUMENTY -->
+
+<section class="content-section" id="documents">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">▤</div>
+            <div>
+                <div class="banner-title">Dokumenty</div>
+                <div class="banner-description">
+                    Regulaminy, poradniki, taryfikatory i ważne materiały.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('documentModal')">+ Dodaj dokument</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📚 Biblioteka dokumentów</div>
+        <div class="card-body" id="documentList"></div>
+    </div>
+
+</section>
+
+<!-- KALENDARZ -->
+
+<section class="content-section" id="calendar">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">▦</div>
+            <div>
+                <div class="banner-title">Kalendarz zbiórek</div>
+                <div class="banner-description">
+                    Sprawdź nadchodzące spotkania administracji.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('meetingModal')">+ Dodaj zbiórkę</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">📅 Harmonogram spotkań</div>
+        <div class="card-body" id="meetingList"></div>
+    </div>
+
+</section>
+
+<!-- ZADANIA -->
+
+<section class="content-section" id="tasks">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">☷</div>
+            <div>
+                <div class="banner-title">Do zrobienia</div>
+                <div class="banner-description">
+                    Tablica zadań administracji – planuj, przypisuj i śledź postępy.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('taskModal')">+ Dodaj zadanie</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">🔍 Filtry tablicy</div>
+        <div class="card-body filters">
+            <input class="input" id="taskSearch" placeholder="Szukaj zadania...">
+            <select class="input" style="max-width:150px" id="taskPriority">
+                <option value="">Wszystkie priorytety</option>
+                <option>Wysoki</option>
+                <option>Normalny</option>
+                <option>Niski</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">☑ Lista zadań</div>
+        <div id="taskList"></div>
+    </div>
+
+</section>
+
+<!-- BŁĘDY -->
+
+<section class="content-section" id="bugs">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">🐛</div>
+            <div>
+                <div class="banner-title">Błędy</div>
+                <div class="banner-description">
+                    Przejrzysta kolejka problemów – zgłoś błąd i monitoruj jego status.
+                </div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="openModal('bugModal')">+ Zgłoś błąd</button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">🐛 Kolejka zgłoszeń</div>
+        <div class="card-body">
+            <div class="filters">
+                <button class="btn btn-dark" onclick="filterBugs('Wszystkie')">Wszystkie</button>
+                <button class="btn btn-dark" onclick="filterBugs('Otwarte')">Otwarte</button>
+                <button class="btn btn-dark" onclick="filterBugs('Naprawione')">Naprawione</button>
+                <button class="btn btn-dark" onclick="filterBugs('Odrzucone')">Odrzucone</button>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Zgłoszenie</th>
+                        <th>Opis</th>
+                        <th>Autor</th>
+                        <th>Status</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody id="bugTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- LOGI -->
+
+<section class="content-section" id="logs">
+
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">◷</div>
+            <div>
+                <div class="banner-title">Dziennik aktywności</div>
+                <div class="banner-description">
+                    Jeden uporządkowany zapis zmian i działań administracji.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">◷ Chronologia działań</div>
+        <div id="logsList"></div>
+    </div>
+
+</section>
+
+<!-- MODERACJA -->
+
+<section class="content-section" id="helpop">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">♧</div>
+            <div>
+                <div class="banner-title">HelpOp</div>
+                <div class="banner-description">Zarządzanie zgłoszeniami graczy i pomocą administracji.</div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-header">📨 Zgłoszenia HelpOp</div>
+        <div class="card-body">
+            <div class="empty">
+                <div class="empty-icon">📭</div>
+                <strong>Brak zgłoszeń</strong>
+                Nie ma aktualnie zgłoszeń do obsłużenia.
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content-section" id="checking">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">🔍</div>
+            <div>
+                <div class="banner-title">Sprawdzanie</div>
+                <div class="banner-description">Panel kontroli i historii sprawdzeń graczy.</div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Dodawanie sprawdzeń wymaga podłączenia systemu.')">+ Nowe sprawdzenie</button>
+    </div>
+    <div class="card">
+        <div class="card-header">🔍 Ostatnie sprawdzenia</div>
+        <div class="empty">Brak zapisanych sprawdzeń.</div>
+    </div>
+</section>
+
+<section class="content-section" id="anticheat">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">⛨</div>
+            <div>
+                <div class="banner-title">Anticheat</div>
+                <div class="banner-description">Monitorowanie zgłoszeń i alertów systemu Anticheat.</div>
+            </div>
+        </div>
+        <span class="status accepted">System gotowy</span>
+    </div>
+    <div class="card">
+        <div class="card-header">🛡 Alerty systemowe</div>
+        <div class="empty">Brak alertów do wyświetlenia.</div>
+    </div>
+</section>
+
+<section class="content-section" id="backups">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">▤</div>
+            <div>
+                <div class="banner-title">Backupy</div>
+                <div class="banner-description">Zarządzanie kopiami zapasowymi i zgłoszeniami.</div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Podłącz system backupów, aby tworzyć kopie.')">+ Nowy backup</button>
+    </div>
+    <div class="card">
+        <div class="card-header">▤ Kopie zapasowe</div>
+        <div class="empty">Brak dostępnych backupów.</div>
+    </div>
+</section>
+
+<!-- WNIOSKI -->
+
+<section class="content-section" id="backup-requests">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">▤</div>
+            <div>
+                <div class="banner-title">Nadane backupy</div>
+                <div class="banner-description">Historia nadanych backupów.</div>
+            </div>
+        </div>
+    </div>
+    <div class="card"><div class="empty">Brak nadanych backupów.</div></div>
+</section>
+
+<section class="content-section" id="backup-give">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">◈</div>
+            <div>
+                <div class="banner-title">Backupy do nadania</div>
+                <div class="banner-description">Lista wniosków oczekujących na rozpatrzenie.</div>
+            </div>
+        </div>
+    </div>
+    <div class="card"><div class="empty">Brak wniosków.</div></div>
+</section>
+
+<section class="content-section" id="ban">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">⛨</div>
+            <div>
+                <div class="banner-title">Osoby do zbanowania</div>
+                <div class="banner-description">Zarządzanie wnioskami o nałożenie blokady.</div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Formularz wniosków wymaga podłączenia systemu.')">+ Dodaj wniosek</button>
+    </div>
+    <div class="card"><div class="empty">Brak wniosków.</div></div>
+</section>
+
+<section class="content-section" id="unban">
+    <div class="page-banner">
+        <div class="banner-left">
+            <div class="banner-icon">◉</div>
+            <div>
+                <div class="banner-title">Osoby do odbanowania</div>
+                <div class="banner-description">Zarządzanie wnioskami o zdjęcie blokady.</div>
+            </div>
+        </div>
+        <button class="btn btn-gold" onclick="showToast('Formularz wniosków wymaga podłączenia systemu.')">+ Dodaj wniosek</button>
+    </div>
+    <div class="card"><div class="empty">Brak wniosków.</div></div>
+</section>
+
+</div>
+</main>
+</div>
+
+<!-- MODALE -->
+
+<div class="modal-bg" id="adminModal">
+<div class="modal">
+<h2>👤 Dodaj administratora</h2>
+<div class="form-group">
+<label>Nick użytkownika</label>
+<input class="input" id="newAdminName" placeholder="Wpisz nick...">
+</div>
+<div class="form-group">
+<label>Ranga</label>
+<select class="input" id="newAdminRank">
+<option>Właściciel</option>
+<option>Administrator</option>
+<option>Moderator</option>
+<option>Helper</option>
+<option>Support</option>
+</select>
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addAdmin()">Dodaj</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="taskModal">
+<div class="modal">
+<h2>☑ Dodaj zadanie</h2>
+<div class="form-group">
+<label>Nazwa zadania</label>
+<input class="input" id="newTaskName" placeholder="Np. Przygotować regulamin">
+</div>
+<div class="form-group">
+<label>Priorytet</label>
+<select class="input" id="newTaskPriority">
+<option>Normalny</option>
+<option>Wysoki</option>
+<option>Niski</option>
+</select>
+</div>
+<div class="form-group">
+<label>Osoba odpowiedzialna</label>
+<input class="input" id="newTaskUser" placeholder="Nick...">
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addTask()">Dodaj zadanie</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="vacationModal">
+<div class="modal">
+<h2>🌴 Zgłoś urlop</h2>
+<div class="form-group">
+<label>Nick</label>
+<input class="input" id="vacName" placeholder="Twój nick">
+</div>
+<div class="form-group">
+<label>Od</label>
+<input class="input" type="date" id="vacFrom">
+</div>
+<div class="form-group">
+<label>Do</label>
+<input class="input" type="date" id="vacTo">
+</div>
+<div class="form-group">
+<label>Powód</label>
+<textarea class="input" id="vacReason" placeholder="Powód nieobecności..."></textarea>
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addVacation()">Wyślij zgłoszenie</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="recruitModal">
+<div class="modal">
+<h2>📨 Dodaj podanie</h2>
+<div class="form-group">
+<label>Nick kandydata</label>
+<input class="input" id="recruitName" placeholder="Nick...">
+</div>
+<div class="form-group">
+<label>Wiek</label>
+<input class="input" id="recruitAge" type="number" min="1" max="99">
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addRecruit()">Dodaj podanie</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="documentModal">
+<div class="modal">
+<h2>📚 Dodaj dokument</h2>
+<div class="form-group">
+<label>Tytuł dokumentu</label>
+<input class="input" id="docName" placeholder="Tytuł...">
+</div>
+<div class="form-group">
+<label>Opis</label>
+<textarea class="input" id="docDescription" placeholder="Opis dokumentu..."></textarea>
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addDocument()">Dodaj</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="meetingModal">
+<div class="modal">
+<h2>📅 Nowa zbiórka</h2>
+<div class="form-group">
+<label>Nazwa spotkania</label>
+<input class="input" id="meetingName" placeholder="Np. Spotkanie administracji">
+</div>
+<div class="form-group">
+<label>Data</label>
+<input class="input" id="meetingDate" type="date">
+</div>
+<div class="form-group">
+<label>Godzina</label>
+<input class="input" id="meetingTime" type="time">
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addMeeting()">Dodaj</button>
+</div>
+</div>
+</div>
+
+<div class="modal-bg" id="bugModal">
+<div class="modal">
+<h2>🐛 Zgłoś błąd</h2>
+<div class="form-group">
+<label>Tytuł</label>
+<input class="input" id="bugName" placeholder="Nazwa problemu...">
+</div>
+<div class="form-group">
+<label>Opis problemu</label>
+<textarea class="input" id="bugDescription" placeholder="Opisz problem..."></textarea>
+</div>
+<div class="form-group">
+<label>Autor</label>
+<input class="input" id="bugAuthor" placeholder="Twój nick">
+</div>
+<div class="modal-actions">
+<button class="btn btn-dark" onclick="closeModals()">Anuluj</button>
+<button class="btn btn-gold" onclick="addBug()">Wyślij zgłoszenie</button>
+</div>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// DANE
+
+let admins = JSON.parse(localStorage.getItem('admins') || '[]');
+let tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+let recruits = JSON.parse(localStorage.getItem('recruits') || '[]');
+let vacations = JSON.parse(localStorage.getItem('vacations') || '[]');
+let documents = JSON.parse(localStorage.getItem('documents') || '[]');
+let meetings = JSON.parse(localStorage.getItem('meetings') || '[]');
+let bugs = JSON.parse(localStorage.getItem('bugs') || '[]');
+let logs = JSON.parse(localStorage.getItem('logs') || '[]');
+
+let recruitFilter = 'Oczekuje';
+let bugFilter = 'Wszystkie';
+
+function save() {
+    localStorage.setItem('admins', JSON.stringify(admins));
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+    localStorage.setItem('recruits', JSON.stringify(recruits));
+    localStorage.setItem('vacations', JSON.stringify(vacations));
+    localStorage.setItem('documents', JSON.stringify(documents));
+    localStorage.setItem('meetings', JSON.stringify(meetings));
+    localStorage.setItem('bugs', JSON.stringify(bugs));
+    localStorage.setItem('logs', JSON.stringify(logs));
+    updateHome();
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        '&':'&amp;',
+        '<':'&lt;',
+        '>':'&gt;',
+        '"':'&quot;',
+        "'":'&#39;'
+    }[c]));
+}
+
+function dateNow() {
+    return new Date().toLocaleDateString('pl-PL');
+}
+
+function addLog(text) {
+    logs.unshift({
+        text,
+        date: dateNow(),
+        time: new Date().toLocaleTimeString('pl-PL', {
+            hour:'2-digit',
+            minute:'2-digit'
+        })
+    });
+    logs = logs.slice(0,100);
+    save();
+    renderLogs();
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// NAWIGACJA
+
+document.querySelectorAll('.nav-item').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        button.classList.add('active');
+
+        document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+
+        const page = button.dataset.page;
+        document.getElementById(page).classList.add('active');
+
+        document.getElementById('pageHeading').textContent = button.textContent.trim();
+
+        document.getElementById('sidebar').classList.remove('open');
+
+        renderAll();
+    });
+});
+
+function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+}
+
+// MODALE
+
+function openModal(id) {
+    document.getElementById(id).classList.add('show');
+}
+
+function closeModals() {
+    document.querySelectorAll('.modal-bg').forEach(m => m.classList.remove('show'));
+}
+
+document.querySelectorAll('.modal-bg').forEach(m => {
+    m.addEventListener('click', e => {
+        if(e.target === m) closeModals();
+    });
+});
+
+// ADMINISTRACJA
+
+function addAdmin() {
+    const name = document.getElementById('newAdminName').value.trim();
+    const rank = document.getElementById('newAdminRank').value;
+
+    if(!name) return showToast('Wpisz nick użytkownika.');
+
+    admins.push({name,rank,status:'Aktywny'});
+    save();
+    addLog('Dodano administratora: ' + name);
+    renderAdmins();
+    closeModals();
+    document.getElementById('newAdminName').value = '';
+    showToast('Dodano członka administracji!');
+}
+
+function renderAdmins() {
+    const search = (document.getElementById('adminSearch')?.value || '').toLowerCase();
+    const rank = document.getElementById('rankFilter')?.value || '';
+
+    const filtered = admins.filter(a =>
+        a.name.toLowerCase().includes(search) &&
+        (!rank || a.rank === rank)
+    );
+
+    document.getElementById('adminCount').textContent = admins.length;
+
+    document.getElementById('adminTable').innerHTML = filtered.length ?
+    filtered.map((a,i) => `
+        <tr>
+            <td><b>👤 ${escapeHTML(a.name)}</b></td>
+            <td>${escapeHTML(a.rank)}</td>
+            <td><span class="status accepted">● ${escapeHTML(a.status)}</span></td>
+            <td>
+                <button class="btn btn-red" onclick="removeAdmin(${admins.indexOf(a)})">Usuń</button>
+            </td>
+        </tr>
+    `).join('') :
+    `<tr><td colspan="4"><div class="empty">Brak członków administracji.</div></td></tr>`;
+}
+
+function removeAdmin(i) {
+    if(!confirm('Czy na pewno usunąć tę osobę?')) return;
+    const name = admins[i].name;
+    admins.splice(i,1);
+    save();
+    addLog('Usunięto administratora: ' + name);
+    renderAdmins();
+    showToast('Usunięto administratora.');
+}
+
+document.getElementById('adminSearch').addEventListener('input',renderAdmins);
+document.getElementById('rankFilter').addEventListener('change',renderAdmins);
+
+// ZADANIA
+
+function addTask() {
+    const name = document.getElementById('newTaskName').value.trim();
+    const priority = document.getElementById('newTaskPriority').value;
+    const user = document.getElementById('newTaskUser').value.trim() || 'Nie przypisano';
+
+    if(!name) return showToast('Wpisz nazwę zadania.');
+
+    tasks.push({
+        name, priority, user, done:false, date:dateNow()
+    });
+
+    save();
+    addLog('Dodano zadanie: ' + name);
+    renderTasks();
+    closeModals();
+    document.getElementById('newTaskName').value = '';
+    showToast('Dodano zadanie!');
+}
+
+function renderTasks() {
+    const search = (document.getElementById('taskSearch')?.value || '').toLowerCase();
+    const priority = document.getElementById('taskPriority')?.value || '';
+
+    const filtered = tasks.filter(t =>
+        t.name.toLowerCase().includes(search) &&
+        (!priority || t.priority === priority)
+    );
+
+    document.getElementById('taskCount').textContent = tasks.filter(t => !t.done).length;
+
+    document.getElementById('taskList').innerHTML = filtered.length ?
+    filtered.map(t => {
+        const i = tasks.indexOf(t);
+        return `
+        <div class="task-item ${t.done?'done':''}">
+            <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${i})">
+            <div class="task-info">
+                <div class="task-title">${escapeHTML(t.name)}</div>
+                <div class="task-date">👤 ${escapeHTML(t.user)} · ${escapeHTML(t.date)}</div>
+            </div>
+            <span class="status ${t.priority==='Wysoki'?'rejected':t.priority==='Niski'?'accepted':'pending'}">
+                ${escapeHTML(t.priority)}
+            </span>
+            <button class="btn btn-red" onclick="removeTask(${i})">Usuń</button>
+        </div>`;
+    }).join('') :
+    `<div class="empty"><div class="empty-icon">☑</div><strong>Brak zadań</strong>Dodaj nowe zadanie, aby rozpocząć.</div>`;
+}
+
+function toggleTask(i) {
+    tasks[i].done = !tasks[i].done;
+    save();
+    addLog('Zmieniono status zadania: ' + tasks[i].name);
+    renderTasks();
+}
+
+function removeTask(i) {
+    tasks.splice(i,1);
+    save();
+    renderTasks();
+    showToast('Usunięto zadanie.');
+}
+
+document.getElementById('taskSearch').addEventListener('input',renderTasks);
+document.getElementById('taskPriority').addEventListener('change',renderTasks);
+
+// REKRUTACJA
+
+function addRecruit() {
+    const name = document.getElementById('recruitName').value.trim();
+    const age = document.getElementById('recruitAge').value;
+
+    if(!name || !age || Number(age)<1) return showToast('Uzupełnij wymagane pola.');
+
+    recruits.push({
+        name, age, status:'Oczekuje', date:dateNow()
+    });
+
+    save();
+    addLog('Dodano podanie: ' + name);
+    renderRecruit();
+    closeModals();
+    showToast('Dodano podanie!');
+}
+
+function filterRecruit(filter) {
+    recruitFilter = filter;
+    renderRecruit();
+}
+
+function renderRecruit() {
+    const list = recruits.filter(r =>
+        recruitFilter === 'Wszystkie' || r.status === recruitFilter
+    );
+
+    document.getElementById('recruitCount').textContent =
+        recruits.filter(r => r.status === 'Oczekuje').length;
+
+    document.getElementById('recruitTable').innerHTML = list.length ?
+    list.map(r => {
+        const i = recruits.indexOf(r);
+        const cls = r.status === 'Oczekuje' ? 'pending' :
+                    r.status === 'Zaakceptowane' ? 'accepted' : 'rejected';
+
+        return `
+        <tr>
+            <td><b>👤 ${escapeHTML(r.name)}</b></td>
+            <td>${escapeHTML(r.age)}</td>
+            <td>${escapeHTML(r.date)}</td>
+            <td><span class="status ${cls}">${escapeHTML(r.status)}</span></td>
+            <td>
+                ${r.status === 'Oczekuje' ? `
+                <button class="btn btn-green" onclick="decideRecruit(${i},'Zaakceptowane')">✓</button>
+                <button class="btn btn-red" onclick="decideRecruit(${i},'Odrzucone')">✕</button>
+                ` : '<span style="color:var(--muted)">Rozpatrzono</span>'}
+            </td>
+        </tr>`;
+    }).join('') :
+    `<tr><td colspan="5"><div class="empty">Brak podań.</div></td></tr>`;
+}
+
+function decideRecruit(i,status) {
+    recruits[i].status = status;
+    save();
+    addLog('Podanie ' + recruits[i].name + ': ' + status);
+    renderRecruit();
+    showToast('Zmieniono status podania.');
+}
+
+// URLOPY
+
+function addVacation() {
+    const name = document.getElementById('vacName').value.trim();
+    const from = document.getElementById('vacFrom').value;
+    const to = document.getElementById('vacTo').value;
+    const reason = document.getElementById('vacReason').value.trim();
+
+    if(!name || !from || !to || !reason) return showToast('Uzupełnij wszystkie pola.');
+    if(to < from) return showToast('Data zakończenia nie może być wcześniejsza.');
+
+    vacations.push({name,from,to,reason,status:'Oczekuje'});
+
+    save();
+    addLog('Zgłoszono urlop: ' + name);
+    renderVacations();
+    closeModals();
+    showToast('Zgłoszono urlop!');
+}
+
+function renderVacations() {
+    document.getElementById('vacationCards').innerHTML = vacations.length ?
+    vacations.map((v,i) => `
+        <div class="stat-card">
+            <div class="stat-top">
+                <b>👤 ${escapeHTML(v.name)}</b>
+                <span class="status ${v.status==='Zaakceptowany'?'accepted':v.status==='Odrzucony'?'rejected':'pending'}">${escapeHTML(v.status)}</span>
+            </div>
+            <div class="stat-label">TERMIN URLOPU</div>
+            <div style="margin:12px 0;font-weight:700">${escapeHTML(v.from)} — ${escapeHTML(v.to)}</div>
+            <div style="color:var(--muted);font-size:11px;margin-bottom:15px">${escapeHTML(v.reason)}</div>
+            <button class="btn btn-green" onclick="decideVacation(${i},'Zaakceptowany')">Akceptuj</button>
+            <button class="btn btn-red" onclick="decideVacation(${i},'Odrzucony')">Odrzuć</button>
+        </div>
+    `).join('') :
+    `<div class="empty" style="grid-column:1/-1"><div class="empty-icon">🌴</div><strong>Brak zgłoszonych urlopów</strong>Nie ma aktualnie wniosków.</div>`;
+}
+
+function decideVacation(i,status) {
+    vacations[i].status = status;
+    save();
+    addLog('Urlop ' + vacations[i].name + ': ' + status);
+    renderVacations();
+}
+
+// DOKUMENTY
+
+function addDocument() {
+    const name = document.getElementById('docName').value.trim();
+    const description = document.getElementById('docDescription').value.trim();
+
+    if(!name) return showToast('Wpisz tytuł dokumentu.');
+
+    documents.push({name,description,date:dateNow()});
+    save();
+    addLog('Dodano dokument: ' + name);
+    renderDocuments();
+    closeModals();
+    showToast('Dodano dokument.');
+}
+
+function renderDocuments() {
+    document.getElementById('documentList').innerHTML = documents.length ?
+    documents.map((d,i) => `
+        <div class="task-item">
+            <div class="banner-icon">▤</div>
+            <div class="task-info">
+                <div class="task-title">${escapeHTML(d.name)}</div>
+                <div class="task-date">${escapeHTML(d.description)} · ${escapeHTML(d.date)}</div>
+            </div>
+            <button class="btn btn-red" onclick="removeDocument(${i})">Usuń</button>
+        </div>
+    `).join('') :
+    `<div class="empty"><div class="empty-icon">📚</div><strong>Brak dokumentów</st... (Pozostało: 7 KB)
