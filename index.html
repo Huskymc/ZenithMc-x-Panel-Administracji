@@ -34,7 +34,7 @@ h1{font-size:20px}.top{display:flex;gap:10px;align-items:center}.top input{width
 .load{height:140px;display:grid;place-items:center;color:var(--mut)}
 .count{background:var(--gbg);color:var(--gold);border-radius:9px;padding:1px 7px;font-size:10px}
 .cal{display:grid;grid-template-columns:1fr 195px;gap:12px;align-items:start}.cal p{font-size:10px;color:var(--mut);margin-bottom:11px}.cal p b{color:#eee;display:block}
-dialog{margin:auto;background:var(--card);color:#eee;border:1px solid var(--line);border-radius:16px;padding:20px;width:min(400px,92vw)}dialog::backdrop{background:#000c}dialog input,dialog textarea{width:100%;margin:6px 0;border-radius:10px}
+dialog{margin:auto;background:var(--card);color:#eee;border:1px solid var(--line);border-radius:16px;padding:20px;width:min(400px,92vw)}dialog::backdrop{background:#000c}dialog input,dialog textarea,dialog select{width:100%;margin:6px 0;border-radius:10px}
 #menu{display:none}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;padding:14px}
 .tile{background:var(--in);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
@@ -64,7 +64,7 @@ const P=Object.fromEntries([
 ['home','Home','home','Centrum zarządzania administracją i organizacją serwera.'],
 ['stats','Statystyki','trending-up','Przegląd aktywności konta Admin i porównanie z poprzednim okresem.'],
 ['admins','Administracja','users','Katalog aktywnych członków administracji, ich rang i bieżącej dostępności.'],
-['vacations','Urlopy','tree-palm','Zgłoś swoją niedostępność i sprawdź aktualny harmonogram urlopów administracji.'],
+['vacations','Urlopy','tree-palm','Zgłoś swoją niedostępność i sprawdź aktualny harmonogram urlopów administracji. Daty wybierasz z kalendarza.'],
 ['recruits','Rekrutacja','user-plus','Podania przyjmowane przez formularz. Otwórz zgłoszenie i podejmij decyzję.'],
 ['documents','Dokumenty','scroll-text','Regulaminy, poradniki, taryfikatory i ważne materiały administracji.'],
 ['meetings','Kalendarz zbiórek','calendar-days','Sprawdzaj nadchodzące spotkania administracji i oznaczaj obecność.'],
@@ -82,115 +82,115 @@ const P=Object.fromEntries([
 ['unban','Osoby do odbanowania','shield-off','Wnioski o zdjęcie blokady.']
 ].map(a=>[a[0],a]));
 // pola formularzy dodawania
-const F={vacations:['Nick','Od–do','Powód'],tasks:['Zadanie','Priorytet','Kategoria','Dla kogo'],marks:['Osoba','Typ','Nowa rola','Powód'],bugs:['Tytuł','Opis'],documents:['Tytuł','Opis'],meetings:['Nazwa','Data i godzina','Informacje'],admins:['Nick','Ranga'],recruits:['Nick','Wiek']};
-const BTN={marks:'Dodaj wpis',meetings:'Dodaj zbiórkę',vacations:'Zgłoś urlop',tasks:'Dodaj zadanie',bugs:'Zgłoś błąd'};
+const F={vacations:['Nick','Od','Do','Powód'],tasks:['Zadanie','Priorytet','Kategoria','Dla kogo'],marks:['Osoba','Typ','Nowa rola','Powód'],bugs:['Tytuł','Opis'],documents:['Tytuł','Opis'],meetings:['Nazwa','Data i godzina','Informacje'],admins:['Nick','Ranga'],recruits:['Nick','Wiek']};
+const BTN={marks:'Dodaj wpis',meetings:'Dodaj zbiórkę',vacations:'Zgłoś urlop',tasks:'Dodaj zadanie',bugs:'Zgłoś błąd',documents:'Dodaj dokument'};
 const SHARED=['vacations','meetings','tasks','marks'];
 let owner=!location.protocol.startsWith('http'),me='User',konta=[],page='home',filter='',D={},api=false,fresh=false,loading=false,shift=0;
 const RANKS=['Właściciel','vCEO','Administrator','Moderator','Helper','Support'];
 function tiles(){
- const q=$('#q').value.toLowerCase();
- const l=D.admins.map((x,i)=>[vals(x),i]).filter(([v])=>v.join(' ').toLowerCase().includes(q)&&(!filter||v[1]==filter));
- if(!l.length)return '<div class="load">Brak osób. Kliknij dwukrotnie nagłówek, aby dodać.</div>';
- let n=0;
- return [...RANKS,'Inne'].map(r=>{const g=l.filter(([v])=>r=='Inne'?!RANKS.includes(v[1]):v[1]==r);
-  return g.length?card(r,'users',`<div class="tiles">${g.map(([v,i])=>`<div class="tile ${fresh?'anim':''}" style="animation-delay:${n++*70}ms"><div class="av">${esc(String(v[0]).charAt(0).toUpperCase())}</div><b>${esc(v[0])}</b><small>${esc(v[1])}</small>${!api&&D.admins[i].f?`<button data-del="${i}">Usuń</button>`:v[1]=='Właściciel'?'<small>👑 Nietykalny</small>':owner?`<button data-del="${i}">Usuń</button>`:''}</div>`).join('')}</div>`,g.length):''}).join('');
+  const q=$('#q').value.toLowerCase();
+  const l=D.admins.map((x,i)=>[vals(x),i]).filter(([v])=>v.join(' ').toLowerCase().includes(q)&&(!filter||v[1]==filter));
+  if(!l.length)return '<div class="load">Brak osób. Kliknij dwukrotnie nagłówek, aby dodać.</div>';
+  let n=0;
+  return [...RANKS,'Inne'].map(r=>{const g=l.filter(([v])=>r=='Inne'?!RANKS.includes(v[1]):v[1]==r);
+   return g.length?card(r,'users',`<div class="tiles">${g.map(([v,i])=>`<div class="tile ${fresh?'anim':''}" style="animation-delay:${n++*70}ms"><div class="av">${esc(String(v[0]).charAt(0).toUpperCase())}</div><b>${esc(v[0])}</b><small>${esc(v[1])}</small>${!api&&D.admins[i].f?`<button data-del="${i}">Usuń</button>`:v[1]=='Właściciel'?'<small>👑 Nietykalny</small>':owner?`<button data-del="${i}">Usuń</button>`:''}</div>`).join('')}</div>`,g.length):''}).join('');
 }
 // czyta datę także ze starych wpisów, np. "5.01.2027 19:00"
 function mdate(x){
- const t=String(x.f?x.f[1]:x.date+(x.time?'T'+x.time:'')).trim(),m=t.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?(?:\D+(\d{1,2}):(\d{2}))?/);
- return m?new Date(m[3]||new Date().getFullYear(),m[2]-1,m[1],m[4]||0,m[5]||0):new Date(/^\d{4}-\d\d-\d\d$/.test(t)?t+'T00:00':t);
+  const t=String(x.f?x.f[1]:x.date+(x.time?'T'+x.time:'')).trim(),m=t.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?(?:\D+(\d{1,2}):(\d{2}))?/);
+  return m?new Date(m[3]||new Date().getFullYear(),m[2]-1,m[1],m[4]||0,m[5]||0):new Date(/^\d{4}-\d\d-\d\d$/.test(t)?t+'T00:00':t);
 }
 const meets=()=>D.meetings.map(x=>({name:vals(x)[0],info:x.f?.[2]||'',d:mdate(x)})).filter(m=>!isNaN(m.d)).sort((a,b)=>a.d-b.d);
 function home(){
- const today=new Date().setHours(0,0,0,0),mine=D.tasks.filter(t=>['wszyscy',me.toLowerCase()].includes(String(t.f?.[3]||t.user||'').toLowerCase()));
- const line=(a,b)=>`<div class="row"><span><b>${esc(a)}</b><small>${esc(b)}</small></span></div>`;
- const news=meets().filter(m=>m.d>=today).map(m=>{const n=Math.round((new Date(m.d).setHours(0,0,0,0)-today)/864e5);return line(`${n==0?'Dzisiaj':n==1?'Jutro':'Za '+n+' dni'}: ${m.name}`,when(m.d)+(m.info?' · '+m.info:''))});
- const num=(n,v,d)=>`<div class="card stat">${n}<b>${v}</b><small>${d}</small></div>`;
- const stats=`<div class="grid">${num('👥 Administracja',D.admins.length,'OSÓB W ZESPOLE')}${num('☑ Zadania',D.tasks.length,'WSZYSTKICH ZADAŃ')}${num('📅 Zbiórki',news.length,'NADCHODZĄCYCH')}</div>`
- +card('Skład administracji','users',`<div class="bar">${RANKS.map(r=>`<span class="slot">${r}: <b>${D.admins.filter(a=>vals(a)[1]==r).length}</b></span>`).join('')}</div>`);
- const quick=card('Szybkie akcje','zap',`<div class="body">${[['tasks','Dodaj zadanie'],['vacations','Zgłoś urlop'],['bugs','Zgłoś błąd'],...(owner?[['meetings','Dodaj zbiórkę'],['marks','Plus / awans']]:[])].map(([k,n])=>`<button class="gold" data-add="${k}">+ ${n}</button> `).join('')}</div>`);
- return quick+stats+`<div class="two" style="padding:0">${card('Twoje zadania','list-todo',mine.map(t=>line(vals(t)[0],t.f?`${t.f[1]} · ${t.f[2]}`:'')).join('')||'<div class="row">Nie masz teraz zadań.</div>')}${card('Powiadomienia o zbiórkach','bell',news.join('')||'<div class="row">Brak nadchodzących zbiórek.</div>')}</div>`+calendar();
+  const today=new Date().setHours(0,0,0,0),mine=D.tasks.filter(t=>['wszyscy',me.toLowerCase()].includes(String(t.f?.[3]||t.user||'').toLowerCase()));
+  const line=(a,b)=>`<div class="row"><span><b>${esc(a)}</b><small>${esc(b)}</small></span></div>`;
+  const news=meets().filter(m=>m.d>=today).map(m=>{const n=Math.round((new Date(m.d).setHours(0,0,0,0)-today)/864e5);return line(`${n==0?'Dzisiaj':n==1?'Jutro':'Za '+n+' dni'}: ${m.name}`,when(m.d)+(m.info?' · '+m.info:''))});
+  const num=(n,v,d)=>`<div class="card stat">${n}<b>${v}</b><small>${d}</small></div>`;
+  const stats=`<div class="grid">${num('👥 Administracja',D.admins.length,'OSÓB W ZESPOLE')}${num('☑ Zadania',D.tasks.length,'WSZYSTKICH ZADAŃ')}${num('📅 Zbiórki',news.length,'NADCHODZĄCYCH')}</div>`
+  +card('Skład administracji','users',`<div class="bar">${RANKS.map(r=>`<span class="slot">${r}: <b>${D.admins.filter(a=>vals(a)[1]==r).length}</b></span>`).join('')}</div>`);
+  const quick=card('Szybkie akcje','zap',`<div class="body">${[['tasks','Dodaj zadanie'],['vacations','Zgłoś urlop'],['bugs','Zgłoś błąd'],...(owner?[['meetings','Dodaj zbiórkę'],['marks','Plus / awans'],['documents','Dodaj dokument']]:[])].map(([k,n])=>`<button class="gold" data-add="${k}">+ ${n}</button>`).join('')}</div>`);
+  return quick+stats+`<div class="two" style="padding:0">${card('Twoje zadania','list-todo',mine.map(t=>line(vals(t)[0],t.f?`${t.f[1]} · ${t.f[2]}`:'')).join('')||'<div class="row">Nie masz teraz zadań.</div>')}${card('Powiadomienia o zbiórkach','bell',news.join('')||'<div class="row">Brak nadchodzących zbiórek.</div>')}</div>`+calendar();
 }
 const when=d=>d.toLocaleString('pl-PL',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
 function calendar(){
- const all=meets().filter(m=>!isNaN(m.d)).sort((a,b)=>a.d-b.d);
- const now=new Date(),next=all.find(m=>m.d>=new Date().setHours(0,0,0,0)),first=new Date(now.getFullYear(),now.getMonth()+shift,1);
- const y=first.getFullYear(),mo=first.getMonth();
- let cells=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7);
- for(let i=1;i<=new Date(y,mo+1,0).getDate();i++){
-  const day=new Date(y,mo,i).toDateString(),m=all.filter(m=>m.d.toDateString()==day);
-  cells+=`<div class="day ${m.length?'has':''} ${day==now.toDateString()?'today':''}">${i}${m.map(m=>`<em>${m.d.toTimeString().slice(0,5)} ${esc(m.name)}</em>`).join('')}</div>`;
- }
- return `<div class="${fresh?'anim':''}"><div class="card next">${next?`Najbliższa zbiórka: ${esc(next.name)}<small>${when(next.d)}</small>`:'Brak zaplanowanych zbiórek<small>Termin dodaje właściciel.</small>'}</div><div class="card"><div class="mnav"><button data-m="-1" aria-label="Poprzedni miesiąc">‹</button>${first.toLocaleDateString('pl-PL',{month:'long',year:'numeric'})}<button data-m="1" aria-label="Następny miesiąc">›</button></div><div class="month">${cells}</div></div></div>`;
+  const all=meets().filter(m=>!isNaN(m.d)).sort((a,b)=>a.d-b.d);
+  const now=new Date(),next=all.find(m=>m.d>=new Date().setHours(0,0,0,0)),first=new Date(now.getFullYear(),now.getMonth()+shift,1);
+  const y=first.getFullYear(),mo=first.getMonth();
+  let cells=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(d=>`<span>${d}</span>`).join('')+'<span></span>'.repeat((first.getDay()+6)%7);
+  for(let i=1;i<=new Date(y,mo+1,0).getDate();i++){
+   const day=new Date(y,mo,i).toDateString(),m=all.filter(m=>m.d.toDateString()==day);
+   cells+=`<div class="day ${m.length?'has':''} ${day==now.toDateString()?'today':''}">${i}${m.map(m=>`<em>${m.d.toTimeString().slice(0,5)} ${esc(m.name)}</em>`).join('')}</div>`;
+  }
+  return `<div class="${fresh?'anim':''}"><div class="card next">${next?`Najbliższa zbiórka: ${esc(next.name)}<small>${when(next.d)}</small>`:'Brak zaplanowanych zbiórek<small>Termin dodaje właściciel.</small>'}</div><div class="card"><div class="mnav"><button data-m="-1" aria-label="Poprzedni miesiąc">‹</button>${first.toLocaleDateString('pl-PL',{month:'long',year:'numeric'})}<button data-m="1" aria-label="Następny miesiąc">›</button></div><div class="month">${cells}</div></div></div>`;
 }
 for(const k in P){try{D[k]=JSON.parse(localStorage.getItem(k)||'[]')}catch(e){D[k]=[]}}
 const save=k=>{try{localStorage.setItem(k,JSON.stringify(D[k]))}catch(e){}};
 const log=t=>{D.logs.unshift({f:[t,new Date().toLocaleString('pl-PL')]});save('logs')};
 const vals=x=>x.f||[x.name||x.text,x.rank||x.age||x.user||x.description||x.date||x.from];
 function nav(){
- const b=(id,n=P[id][1],i=P[id][2])=>`<button class="nav ${page==id?'on':''}" data-p="${id}">${icon(id=='stats'?'chart-column':i)}${n}</button>`;
- const g=t=>`<div class="grp">${t}</div>`;
- const fold=(n,i,ids)=>`<button class="nav" data-fold>${icon(i)}${n}<span class="chev">▾</span></button><div class="sub">${ids.map(x=>b(x)).join('')}</div>`;
- $('#side').innerHTML=`<div class="logo"><img src="${LOGO}" alt="Zenith MC"></div>`+g('GŁÓWNE')+b('home')+b('stats')+g('ZESPÓŁ')+b('admins')+b('vacations')+b('recruits')+b('marks')+g('ORGANIZACJA')+b('documents')+b('meetings')+b('tasks')+b('bugs')+g('MODERACJA')+fold('Logi','file-text',['logs','helpop','checks','anticheat','backups'])+g('WNIOSKI')+fold('Wnioski','clipboard-list',['given','togive','ban','unban']);
+  const b=(id,n=P[id][1],i=P[id][2])=>`<button class="nav ${page==id?'on':''}" data-p="${id}">${icon(id=='stats'?'chart-column':i)}${n}</button>`;
+  const g=t=>`<div class="grp">${t}</div>`;
+  const fold=(n,i,ids)=>`<button class="nav" data-fold>${icon(i)}${n}<span class="chev">▾</span></button><div class="sub">${ids.map(x=>b(x)).join('')}</div>`;
+  $('#side').innerHTML=`<div class="logo"><img src="${LOGO}" alt="Zenith MC"></div>`+g('GŁÓWNE')+b('home')+b('stats')+g('ZESPÓŁ')+b('admins')+b('vacations')+b('recruits')+b('marks')+g('ORGANIZACJA')+b('documents')+b('meetings')+b('tasks')+b('bugs')+g('MODERACJA')+fold('Logi','file-text',['logs','helpop','checks','anticheat','backups'])+g('WNIOSKI')+fold('Wnioski','clipboard-list',['given','togive','ban','unban']);
 }
 const card=(t,i,body,n)=>`<div class="card"><div class="head"><span class="ico">${icon(i)}</span>${t}${n!=null?`<span class="count">${n}</span>`:''}</div><div>${body}</div></div>`;
 const sel=(label,opts)=>`<select data-f aria-label="${label}">${opts.map((o,i)=>`<option value="${i?o:''}" ${filter==o?'selected':''}>${label}: ${o}</option>`).join('')}</select>`;
 function rows(k,empty){
- const q=$('#q').value.toLowerCase();
- const l=D[k].map((x,i)=>[x,i]).filter(([x])=>{const s=Object.values(x).flat().join(' ');return s.toLowerCase().includes(q)&&(!filter||s.includes(filter))});
- if(!l.length)return empty;
- return l.map(([x,i])=>{const v=vals(x),act=['recruits','vacations','bugs'].includes(k)&&(!x.status||x.status=='Oczekuje')&&(k!='vacations'||owner);
- return `<div class="row"><span><b>${esc(v[0])}</b><small>${esc(v.slice(1).join(' · '))} ${esc(x.status)}</small></span>${act?`<button data-d="${i}" data-s="Zaakceptowane">✓</button><button data-d="${i}" data-s="Odrzucone">✕</button>`:''}${F[k]&&(!(SHARED.includes(k)||api&&k=='recruits')||owner)?`<button data-del="${i}" aria-label="Usuń">✕ Usuń</button>`:''}</div>`}).join('');
+  const q=$('#q').value.toLowerCase();
+  const l=D[k].map((x,i)=>[x,i]).filter(([x])=>{const s=Object.values(x).flat().join(' ');return s.toLowerCase().includes(q)&&(!filter||s.includes(filter))});
+  if(!l.length)return empty;
+  return l.map(([x,i])=>{const v=vals(x),act=['recruits','vacations','bugs'].includes(k)&&(!x.status||x.status=='Oczekuje')&&(k!='vacations'||owner);
+  return `<div class="row"><span><b>${esc(v[0])}</b><small>${esc(v.slice(1).join(' · '))} ${esc(x.status||'')}</small></span>${act?`<button data-d="${i}" data-s="Zaakceptowane">✓</button><button data-d="${i}" data-s="Odrzucone">✕</button>`:''}${F[k]&&(!(SHARED.includes(k)||api&&k=='recruits')||owner)?`<button data-del="${i}" aria-label="Usuń">✕ Usuń</button>`:''}</div>`}).join('');
 }
 function render(){
- const [id,name,ic,desc,title=name,list=name]=P[page];
- $('#title').textContent=name;
- let top='',h='';
- if(BTN[id]&&(!['meetings','marks'].includes(id)||owner))top=`<button class="gold end" data-add="${id}">+ ${BTN[id]}</button>`;
- if(id=='stats')top=`<select class="end"><option>Okres: Tydzień</option><option>Okres: Miesiąc</option><option>Okres: Rok</option></select>`;
- const load=`<div class="load">${api?'Brak danych':icon('loader')}</div>`;
- if(id=='home')h=home();
- else if(id=='stats')h=`<div class="grid">${[['message-square','Wiadomości w ticketach','0'],['mic','Czas na Voice Chat','0h00m'],['search','Liczba sprawdzeń','0']].map(([i,n,v])=>`<div class="card stat"><div class="head"><span class="ico">${icon(i)}</span>${n}<span>– 0%</span></div><small>W WYBRANYM OKRESIE</small><b>${v}</b><div class="slot">Brak danych w tym okresie</div></div>`).join('')}</div>`;
- else if(id=='admins')h=(owner&&api?card('Konta w panelu','key-round',konta.map(k=>`<div class="row"><span><b>${esc(k.nick)}</b><small>${k.ok?'Aktywne':'Czeka na akceptację'}</small></span>${k.ok?'':`<button data-k="${k.id}">✓ Akceptuj</button>`}<button data-kdel="${k.id}">Usuń konto</button></div>`).join('')||'<div class="row">Brak innych kont.</div>'):'')+card('Przeszukaj katalog','search',`<div class="bar"><input class="grow" data-q placeholder="Szukaj po nicku, nazwie lub loginie...">${sel('Ranga',['Wszystkie rangi','Właściciel','vCEO','Administrator','Moderator','Helper','Support'])}</div>`)+tiles();
- else if(id=='vacations')h=card('Harmonogram zgłoszeń','calendar',rows(id,`<div class="two">${'<div class="slot"></div>'.repeat(4)}</div>`));
- else if(id=='recruits')h=card('Widok skrzynki','inbox',`<div class="body">${['Oczekuje','Zaakceptowane','Odrzucone',''].map(s=>`<button class="${filter==s?'gold':''}" data-t="${s}">${s||'Wszystkie'}</button> `).join('')}</div>`)+card('Podania','user-plus',rows(id,load));
- else if(id=='marks')h=card('Wpisy','medal',rows(id,'<div class="row">Brak wpisów.</div>'),D.marks.length);
- else if(id=='documents')h=`<div class="card">${rows(id,load)}</div>`;
- else if(id=='meetings')h=`<div class="cal"><div>${loading?`<div class="card load">${icon('loader')}</div>`:calendar()+`<div class="card">${rows(id,'')}</div>`}</div><div>${card('Jak działa agenda','calendar',`<div class="body">${[['Otwórz zbiórkę','Sprawdź termin, godzinę i miejsce.'],['Potwierdź obecność','Wybierz „Będę” lub zgłoś nieobecność.'],['Wracaj do agendy','Wybór zapisuje się przy spotkaniu.']].map((s,i)=>`<p><b>${i+1}. ${s[0]}</b>${s[1]}</p>`).join('')}</div>`)}${card('Potwierdzenie','user-check','<div class="body"><p><b>RSVP przy każdej zbiórce</b>Jeśli nie możesz być obecny, dodaj powód.</p></div>')}</div></div>`;
- else if(id=='tasks')h=card('Filtry tablicy','search',`<div class="bar"><input class="grow" data-q placeholder="Szukaj zadania...">${sel('Priorytet',['Wszystkie','Wysoki','Normalny','Niski'])}${sel('Kategoria',['Wszystkie','Narzędzia','Pluginy','Serwer'])}</div>`)+`<div class="card">${rows(id,load)}</div>`;
- else{
-  const tabs={bugs:['Otwarte','Naprawione','Odrzucone'],helpop:['Oczekujące','Rozwiązane','Odrzucone']}[id];
-  const t=tabs?['',...tabs].map(s=>`<button class="${filter==s?'gold':''}" data-t="${s}">${s||'Wszystkie'}</button>`).join(''):id=='checks'?sel('Kategoria',['Wszystkie','Cheaty','Inne']):'';
-  h=card(id=='bugs'?'Kolejka zgłoszeń':list,ic,`<div class="bar"><button>${icon('archive')} Archiwum</button>${t}<select><option>Data: Wszystkie</option></select></div>`+rows(id,'<div class="row"></div>'.repeat(5)),D[id].length);
- }
- $('#view').innerHTML=`<div class="card head banner" data-banner><span class="ico">${icon(ic)}</span><div><h2>${id=='home'?`Witaj, ${esc(me)}!`:title}</h2><p>${desc}</p></div>${top}</div>`+h;
- nav();lucide.createIcons();fresh=false;
+  const [id,name,ic,desc,title=name,list=name]=P[page];
+  $('#title').textContent=name;
+  let top='',h='';
+  if(BTN[id]&&(!['meetings','marks','documents'].includes(id)||owner))top=`<button class="gold end" data-add="${id}">+ ${BTN[id]}</button>`;
+  if(id=='stats')top=`<select class="end"><option>Okres: Tydzień</option><option>Okres: Miesiąc</option><option>Okres: Rok</option></select>`;
+  const load=`<div class="load">${api?'Brak danych':icon('loader')}</div>`;
+  if(id=='home')h=home();
+  else if(id=='stats')h=`<div class="grid">${[['message-square','Wiadomości w ticketach','0'],['mic','Czas na Voice Chat','0h00m'],['search','Liczba sprawdzeń','0']].map(([i,n,v])=>`<div class="card stat"><div class="head"><span class="ico">${icon(i)}</span>${n}<span>– 0%</span></div><small>W WYBRANYM OKRESIE</small><b>${v}</b><div class="slot">Brak danych w tym okresie</div></div>`).join('')}</div>`;
+  else if(id=='admins')h=(owner&&api?card('Konta w panelu','key-round',konta.map(k=>`<div class="row"><span><b>${esc(k.nick)}</b><small>${k.ok?'Aktywne':'Czeka na akceptację'}</small></span>${k.ok?'':`<button data-k="${k.id}">✓ Akceptuj</button>`}<button data-kdel="${k.id}">Usuń konto</button></div>`).join('')||'<div class="row">Brak innych kont.</div>'):'')+card('Przeszukaj katalog','search',`<div class="bar"><input class="grow" data-q placeholder="Szukaj po nicku, nazwie lub loginie...">${sel('Ranga',['Wszystkie rangi','Właściciel','vCEO','Administrator','Moderator','Helper','Support'])}</div>`)+tiles();
+  else if(id=='vacations')h=card('Harmonogram zgłoszeń','calendar',rows(id,`<div class="two">${'<div class="slot"></div>'.repeat(4)}</div>`))+`<div class="card"><div class="body"><p style="color:var(--mut);font-size:11px">Daty urlopu wybierasz z kalendarza przeglądarki (pola „Od” i „Do”).</p></div></div>`;
+  else if(id=='recruits')h=card('Widok skrzynki','inbox',`<div class="body">${['Oczekuje','Zaakceptowane','Odrzucone',''].map(s=>`<button class="${filter==s?'gold':''}" data-t="${s}">${s||'Wszystkie'}</button>`).join('')}</div>`)+card('Podania','user-plus',rows(id,load));
+  else if(id=='marks')h=card('Wpisy','medal',rows(id,'<div class="row">Brak wpisów.</div>'),D.marks.length);
+  else if(id=='documents')h=`<div class="card">${rows(id,load)}</div>`;
+  else if(id=='meetings')h=`<div class="cal"><div>${loading?`<div class="card load">${icon('loader')}</div>`:calendar()+`<div class="card">${rows(id,'')}</div>`}</div><div>${card('Jak działa agenda','calendar',`<div class="body">${[['Otwórz zbiórkę','Sprawdź termin, godzinę i miejsce.'],['Potwierdź obecność','Wybierz „Będę” lub zgłoś nieobecność.'],['Wracaj do agendy','Wybór zapisuje się przy spotkaniu.']].map((s,i)=>`<p><b>${i+1}. ${s[0]}</b>${s[1]}</p>`).join('')}</div>`)}${card('Potwierdzenie','user-check','<div class="body"><p><b>RSVP przy każdej zbiórce</b>Jeśli nie możesz być obecny, dodaj powód.</p></div>')}</div></div>`;
+  else if(id=='tasks')h=card('Filtry tablicy','search',`<div class="bar"><input class="grow" data-q placeholder="Szukaj zadania...">${sel('Priorytet',['Wszystkie','Wysoki','Normalny','Niski'])}${sel('Kategoria',['Wszystkie','Narzędzia','Pluginy','Serwer'])}</div>`)+`<div class="card">${rows(id,load)}</div>`;
+  else{
+   const tabs={bugs:['Otwarte','Naprawione','Odrzucone'],helpop:['Oczekujące','Rozwiązane','Odrzucone']}[id];
+   const t=tabs?['',...tabs].map(s=>`<button class="${filter==s?'gold':''}" data-t="${s}">${s||'Wszystkie'}</button>`).join(''):id=='checks'?sel('Kategoria',['Wszystkie','Cheaty','Inne']):'';
+   h=card(id=='bugs'?'Kolejka zgłoszeń':list,ic,`<div class="bar"><button>${icon('archive')} Archiwum</button>${t}<select><option>Data: Wszystkie</option></select></div>`+rows(id,'<div class="row"></div>'.repeat(5)),D[id].length);
+  }
+  $('#view').innerHTML=`<div class="card head banner" data-banner><span class="ico">${icon(ic)}</span><div><h2>${id=='home'?`Witaj, ${esc(me)}`:title}</h2><p>${desc}</p></div>${top}</div>`+h;
+  nav();lucide.createIcons();fresh=false;
 }
 const opt=n=>{const who=D.admins.map(x=>vals(x)[0]);return {Ranga:RANKS,Priorytet:['Normalny','Wysoki','Niski'],Kategoria:['Narzędzia','Pluginy','Serwer'],Typ:['Plus','Minus','Awans','Degrad'],'Dla kogo':['Wszyscy',...who],Osoba:who.length?who:null,'Nowa rola':['bez zmiany',...RANKS.slice(1)]}[n]};
 function add(k){
- if(!F[k]||(['meetings','marks'].includes(k)&&!owner)||(api&&(k=='admins'||k=='recruits')))return;
- const d=$('#dlg');
- d.innerHTML=`<form method="dialog"><h2>Dodaj</h2>${F[k].map(n=>opt(n)?`<select name="f" aria-label="${n}">${opt(n).map(r=>`<option value="${esc(r)}">${n}: ${esc(r)}</option>`).join('')}</select>`:`<input name="f" type="${n=='Data i godzina'?'datetime-local':'text'}" placeholder="${n}" aria-label="${n}" required>`).join('')}<p><button class="gold" value="ok">Zapisz</button> <button value="x" formnovalidate>Anuluj</button></p></form>`;
- d.returnValue='';
- d.onclose=()=>{if(d.returnValue!='ok')return;const f=[...d.querySelectorAll('[name=f]')].map(i=>i.value);if(api&&SHARED.includes(k)){send('/api/dane/'+k,{f}).then(async r=>{if(!r.ok)alert((await r.json()).info||'Nie udało się');sync()});return}D[k].push({f,status:['recruits','vacations'].includes(k)?'Oczekuje':k=='bugs'?'Otwarte':''});save(k);log('Dodano: '+f[0]);render()};
- d.showModal();
+  if(!F[k]||(['meetings','marks','documents'].includes(k)&&!owner)||(api&&(k=='admins'||k=='recruits')))return;
+  const d=$('#dlg');
+  d.innerHTML=`<form method="dialog"><h2>Dodaj</h2>${F[k].map(n=>opt(n)?`<select name="f" aria-label="${n}">${opt(n).map(r=>`<option value="${esc(r)}">${n}: ${esc(r)}</option>`).join('')}</select>`:`<input name="f" type="${n=='Data i godzina'?'datetime-local':(n=='Od'||n=='Do'?'date':'text')}" placeholder="${n}" aria-label="${n}" required>`).join('')}<p><button class="gold" value="ok">Zapisz</button> <button value="x" formnovalidate>Anuluj</button></p></form>`;
+  d.returnValue='';
+  d.onclose=()=>{if(d.returnValue!='ok')return;const f=[...d.querySelectorAll('[name=f]')].map(i=>i.value);if(api&&SHARED.includes(k)){send('/api/dane/'+k,{f}).then(async r=>{if(!r.ok)alert((await r.json()).info||'Nie udało się');sync()});return}D[k].push({f,status:['recruits','vacations'].includes(k)?'Oczekuje':k=='bugs'?'Otwarte':''});save(k);log('Dodano: '+f[0]);render()};
+  d.showModal();
 }
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b)return;const s=b.dataset;
- if(b.id=='menu')$('#side').classList.toggle('open');
- else if(b.id=='out'){if(api)send('/api/wyloguj',{}).then(()=>location.reload())}
- else if(s.k)send('/api/konta/'+s.k,{}).then(sync);
- else if(s.kdel){if(!s.sure){s.sure=1;b.textContent='Kliknij ponownie, aby usunąć'}else send('/api/konta/'+s.kdel,{delete:true}).then(sync)}
- else if('fold' in s)b.classList.toggle('closed');
- else if(s.p){page=s.p;filter=page=='recruits'?'Oczekuje':'';$('#side').classList.remove('open');fresh=true;shift=0;loading=page=='meetings';render();
-  if(loading)setTimeout(()=>{loading=false;fresh=true;render()},600)}
- else if(s.m){shift+=+s.m;render()}
- else if('t' in s){filter=s.t;render()}
- else if(s.add)add(s.add);
- else if(s.del){if(!s.sure){s.sure=1;b.textContent='Kliknij ponownie, aby usunąć'}else if(api&&page=='admins'){b.disabled=true;send('/api/admini/'+D.admins[s.del].id,{delete:true}).then(async r=>{if(r.ok){D.admins.splice(s.del,1);render();setTimeout(sync,2000)}else b.textContent=(await r.json()).info||'Nie udało się'})}else{const [x]=D[page].splice(s.del,1);save(page);if(api&&(SHARED.includes(page)||page=='recruits'))send(page=='recruits'?'/api/podania/'+x.id:`/api/dane/${page}/${x.id}`,{delete:true});render()}}
- else if(s.d){const x=D[page][s.d];x.status=s.s;save(page);log(vals(x)[0]+': '+s.s);
-  if(api&&x.id)send(page=='vacations'?'/api/dane/vacations/'+x.id:'/api/podania/'+x.id,{status:s.s});
-  render()}
+  const b=e.target.closest('button');if(!b)return;const s=b.dataset;
+  if(b.id=='menu')$('#side').classList.toggle('open');
+  else if(b.id=='out'){if(api)send('/api/wyloguj',{}).then(()=>location.reload())}
+  else if(s.k)send('/api/konta/'+s.k,{}).then(sync);
+  else if(s.kdel){if(!s.sure){s.sure=1;b.textContent='Kliknij ponownie, aby usunąć'}else send('/api/konta/'+s.kdel,{delete:true}).then(sync)}
+  else if('fold' in s)b.classList.toggle('closed');
+  else if(s.p){page=s.p;filter=page=='recruits'?'Oczekuje':'';$('#side').classList.remove('open');fresh=true;shift=0;loading=page=='meetings';render();
+   if(loading)setTimeout(()=>{loading=false;fresh=true;render()},600)}
+  else if(s.m){shift+=+s.m;render()}
+  else if('t' in s){filter=s.t;render()}
+  else if(s.add)add(s.add);
+  else if(s.del){if(!s.sure){s.sure=1;b.textContent='Kliknij ponownie, aby usunąć'}else if(api&&page=='admins'){b.disabled=true;send('/api/admini/'+D.admins[s.del].id,{delete:true}).then(async r=>{if(r.ok){D.admins.splice(s.del,1);render();setTimeout(sync,2000)}else b.textContent=(await r.json()).info||'Nie udało się'})}else{const [x]=D[page].splice(s.del,1);save(page);if(api&&(SHARED.includes(page)||page=='recruits'))send(page=='recruits'?'/api/podania/'+x.id:`/api/dane/${page}/${x.id}`,{delete:true});render()}}
+  else if(s.d){const x=D[page][s.d];x.status=s.s;save(page);log(vals(x)[0]+': '+s.s);
+   if(api&&x.id)send(page=='vacations'?'/api/dane/vacations/'+x.id:'/api/podania/'+x.id,{status:s.s});
+   render()}
 });
 // przyciski bez widocznego "+": podwójne kliknięcie w nagłówek strony
 document.addEventListener('dblclick',e=>{if(e.target.closest('[data-banner]'))add(page)});
@@ -198,7 +198,7 @@ document.addEventListener('change',e=>{if('f' in e.target.dataset){filter=e.targ
 document.addEventListener('input',e=>{if(e.target.id=='q'||'q' in e.target.dataset){$('#q').value=e.target.value;const p=e.target.selectionStart,own='q' in e.target.dataset;render();if(own){const n=$('[data-q]');n.value=$('#q').value;n.focus();n.setSelectionRange(p,p)}}});
 const send=(u,d)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
 async function sync(){
- try{for(const [k,u] of [['recruits','/api/podania'],['admins','/api/admini'],['vacations','/api/dane/vacations'],['meetings','/api/dane/meetings'],['tasks','/api/dane/tasks'],['marks','/api/dane/marks']]){const r=await fetch(u);if(r.status==401)return location.reload();if(!r.ok)return;D[k]=await r.json()}const m=await (await fetch('/api/me')).json();owner=m.owner;me=m.nick;$('#me').textContent=me;if(owner)konta=await (await fetch('/api/konta')).json();api=true;render()}catch(e){}
+  try{for(const [k,u] of [['recruits','/api/podania'],['admins','/api/admini'],['vacations','/api/dane/vacations'],['meetings','/api/dane/meetings'],['tasks','/api/dane/tasks'],['marks','/api/dane/marks']]){const r=await fetch(u);if(r.status==401)return location.reload();if(!r.ok)return;D[k]=await r.json()}const m=await (await fetch('/api/me')).json();owner=m.owner;me=m.nick;$('#me').textContent=me;if(owner)konta=await (await fetch('/api/konta')).json();api=true;render()}catch(e){}
 }
 render();
 if(location.protocol.startsWith('http')){sync();setInterval(sync,30000)}
